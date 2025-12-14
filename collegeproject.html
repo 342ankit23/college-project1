@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HealthConnect</title>
+<style>
+/* --- Luxurious Creamy Dark Green Theme --- */
+body {
+    margin:0;
+    font-family: 'Georgia', serif;
+    background: #e1f0e6; /* Creamy light green */
+    color: #333;
+}
+
+/* Header */
+header {
+    padding: 20px 80px;
+    background: linear-gradient(90deg, #2f4f4f, #3e8e7e);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-direction: column;
+    text-align: center;
+}
+
+header img {
+    height: 80px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-family: 'Georgia', serif;
+    font-size: 42px;
+    margin: 10px 0 5px 0;
+}
+
+header p {
+    font-size: 18px;
+    color: #d9f0e0;
+    margin: 0;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    padding: 60px 80px;
+    background: #f0f7f4;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+.hero-text {
+    width: 50%;
+    text-align: center;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: #2f4f4f;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #4b4b5c;
+}
+
+.hero-text button {
+    padding: 15px 30px;
+    background: #3e8e7e;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+.hero-text button:hover {
+    background: #2f6f62;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.hero img {
+    width: 40%;
+    border-radius: 20px;
+    border: 3px solid #3e8e7e;
+}
+
+/* Section and Cards */
+section {
+    padding: 60px 40px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 36px;
+    font-family: 'Georgia', serif;
+    color: #2f4f4f;
+    margin-bottom: 50px;
+}
+
+.cards {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: #fff;
+    width: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    transition: 0.3s;
+    border: 2px solid #3e8e7e;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+.card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-bottom: 2px solid #3e8e7e;
+}
+
+.card div {
+    padding: 20px;
+}
+
+.card div h3 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    color: #2f4f4f;
+}
+
+.card div p {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* Popups */
+.popup {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+.box {
+    background:#fff;
+    padding:30px;
+    width:400px;
+    border-radius:15px;
+    max-height:90%;
+    overflow:auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.box input, .box textarea {
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-family: 'Georgia', serif;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #888;
+}
+
+.close {
+    text-align:right;
+    color:red;
+    cursor:pointer;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th, td {
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+
+th {
+    background:#2f4f4f;
+    color:#fff;
+}
+
+footer {
+    background:#2f4f4f;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    font-family: 'Georgia', serif;
+}
+
+/* Patient Reviews */
+.reviews {
+    padding: 60px 40px;
+    background: linear-gradient(to bottom, #dff3ed, #e1f0e6);
+}
+
+.review-card {
+    background: #fff;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-width: 400px;
+    text-align: center;
+}
+
+.review-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    font-style: italic;
+    color: #555;
+}
+
+.review-card h4 {
+    margin-top: 10px;
+    color: #2f4f4f;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center;}
+  .hero img{width:80%; margin-top:20px;}
+  .hero-text{width:100%;}
+  .cards{justify-content:center;}
+}
+
+@media(max-width:480px){
+    .review-card {max-width:90%; margin:auto;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img src="/home/ankit/Downloads/download (1).png"  alt="Hospital Logo">
+<h1>BUTWAL HEALTHCARE CENTER </h1>
+<p>Premium Healthcare Services, Trusted by Thousands</p>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+<div class="hero-text">
+<h1>Your Health,<br>Our Expertise</h1>
+<p>Trusted Care at Your Fingertips. Book appointments with top specialists.</p>
+<button onclick="openForm()">Make an Appointment</button>
+</div>
+<img src="/home/ankit/Downloads/1520197483652.jpeg" >
+</section>
+
+<!-- Health Specialists below hero -->
+<section>
+<h2>Health Specialists</h2>
+<div class="cards" id="doctorCards"></div>
+</section>
+
+<!-- APPOINTMENT FORM -->
+<div class="popup" id="formPopup">
+<div class="box">
+<div class="close" onclick="closeAll()">✖</div>
+<h3>Appointment Form</h3>
+<input id="name" placeholder="Full Name">
+<input id="age" placeholder="Age">
+<input id="contact" placeholder="Contact Number">
+<textarea id="disease" placeholder="Disease / Problem"></textarea>
+<button onclick="saveAppointment()">Submit</button>
+</div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="popup" id="loginPopup">
+<div class="box">
+<div class="close" onclick="closeAll()">✖</div>
+<h3>Admin Login</h3>
+<input id="adminUser" placeholder="Username">
+<input id="adminPass" type="password" placeholder="Password">
+<button onclick="checkAdmin()">Login</button>
+</div>
+</div>
+
+<!-- ADMIN VIEW DATABASE -->
+<div class="popup" id="adminPopup">
+<div class="box" style="width:90%">
+<div class="close" onclick="closeAll()">✖</div>
+<h3>Appointments Database (Admin Only)</h3>
+<div id="dbView"></div>
+</div>
+</div>
+
+<!-- Patient Reviews Section -->
+<section class="reviews">
+<h2>Patient Reviews</h2>
+<div class="cards" style="justify-content:center;">
+<div class="review-card">
+<img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ramesh">
+<p>"Dr. Suman Sharma is amazing! Professional and caring."</p>
+<h4>- Ramesh Thapa</h4>
+</div>
+<div class="review-card">
+<img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Anjali">
+<p>"The staff and doctors are very friendly and helpful."</p>
+<h4>- Anjali Gurung</h4>
+</div>
+<div class="review-card">
+<img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Sita">
+<p>"Excellent service. I felt comfortable and well-treated."</p>
+<h4>- Sita Rai</h4>
+</div>
+</div>
+</section>
+
+<footer>
+© 2025 HealthConnect | College Project
+</footer>
+
+<script>
+// -------- DOCTOR PROFILES WITH REALISTIC AI GENERATED IMAGES --------
+let doctors=[
+{
+name:"Dr. Suman Sharma",
+spec:"Neurologist",
+exp:"10 Years",
+contact:"+977-9801234567",
+img:"/home/ankit/Downloads/boy.jpeg "
+},
+{
+name:"Dr. Anjali Rai",
+spec:"Anatomy Specialist",
+exp:"8 Years",
+contact:"+977-9812345678",
+img:"/home/ankit/Downloads/girl1.jpeg"
+},
+{
+name:"Dr. Prakash Karki",
+spec:"General Physician",
+exp:"12 Years",
+contact:"+977-9823456789",
+img:"/home/ankit/Downloads/boy1.jpeg "
+},
+{
+name:"Dr. Meera Shrestha",
+spec:"Cardiologist",
+exp:"15 Years",
+contact:"+977-9834567890",
+img:"/home/ankit/Downloads/girl1.jpeg "
+},
+{
+name:"Dr. Rajesh Joshi",
+spec:"Dermatologist",
+exp:"9 Years",
+contact:"+977-9845678901",
+img:" /home/ankit/Downloads/boy2.jpeg"
+}
+];
+
+let dHTML="";
+doctors.forEach(d=>{
+dHTML+=`
+<div class="card">
+<img src="${d.img}" alt="${d.name}">
+<div>
+<h3>${d.name}</h3>
+<p><b>Specialist:</b> ${d.spec}</p>
+<p><b>Experience:</b> ${d.exp}</p>
+<p><b>Contact:</b> ${d.contact}</p>
+</div>
+</div>`;
+});
+document.getElementById("doctorCards").innerHTML=dHTML;
+
+// -------- APPOINTMENT FUNCTIONS --------
+function openForm(){
+document.getElementById("formPopup").style.display="flex";
+}
+
+function saveAppointment(){
+let userName = document.getElementById("name").value;
+let userAge = document.getElementById("age").value;
+let userContact = document.getElementById("contact").value;
+let userDisease = document.getElementById("disease").value;
+
+if(!userName || !userAge || !userContact || !userDisease){
+alert("Please fill all fields");
+return;
+}
+
+let data = JSON.parse(localStorage.getItem("appointments")) || [];
+data.push({
+name: userName,
+age: userAge,
+contact: userContact,
+disease: userDisease
+});
+localStorage.setItem("appointments", JSON.stringify(data));
+
+alert("Appointment Registered Successfully");
+closeAll();
+
+document.getElementById("name").value = "";
+document.getElementById("age").value = "";
+document.getElementById("contact").value = "";
+document.getElementById("disease").value = "";
+}
+
+// -------- ADMIN ACCESS --------
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey && e.shiftKey && e.key==="A"){
+document.getElementById("loginPopup").style.display="flex";
+}
+});
+
+function checkAdmin(){
+if(adminUser.value==="admin" && adminPass.value==="admin123"){
+showDatabase();
+}else alert("Invalid admin login");
+}
+
+function showDatabase(){
+document.getElementById("loginPopup").style.display="none";
+document.getElementById("adminPopup").style.display="flex";
+
+let a=JSON.parse(localStorage.getItem("appointments"))||[];
+if(a.length===0){
+document.getElementById("dbView").innerHTML="<p>No appointments yet.</p>";
+return;
+}
+let table="<table><tr><th>Name</th><th>Age</th><th>Contact</th><th>Disease</th></tr>";
+a.forEach(x=>{
+table+=`<tr>
+<td>${x.name}</td>
+<td>${x.age}</td>
+<td>${x.contact}</td>
+<td>${x.disease}</td>
+</tr>`;
+});
+table+="</table>";
+document.getElementById("dbView").innerHTML=table;
+}
+
+function closeAll(){
+document.querySelectorAll(".popup").forEach(p=>p.style.display="none");
+}
+
+window.onclick = function(e){
+if(e.target.classList.contains('popup')){
+closeAll();
+}
+}
+</script>
+
+</body>
+</html>
